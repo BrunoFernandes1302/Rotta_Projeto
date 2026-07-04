@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Ônibus - ROTTA</title>
+    <link rel="stylesheet" href="../../assets/css/onibus.css">
+</head>
+<body>
+    <div class="bus-hub-container">
+        
+        <div class="bus-hub-header">
+            <div class="header-content">
+                <button id="backButton" class="back-button">
+                    ← Voltar
+                </button>
+            </div>
+        </div>
+
+        
+        <div class="bus-hub-content">
+            <!-- Title -->
+            <div class="title-section">
+                <h2 class="main-title">Central de Ônibus</h2>
+                <p class="subtitle">
+                    Encontre pontos, horários e planeje sua viagem de transporte público
+                </p>
+            </div>
+
+            
+            <div class="search-container">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Para onde você quer ir?"
+                    class="search-input"
+                >
+            </div>
+
+            
+            <div class="quick-actions-grid">
+                <button class="action-button">
+                    <svg class="action-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span class="action-text">Minha localização</span>
+                </button>
+                <button class="action-button">
+                    <svg class="action-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                    <span class="action-text">Linhas favoritas</span>
+                </button>
+                <button class="action-button">
+                    <svg class="action-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                        <polyline points="16 7 22 7 22 13"></polyline>
+                    </svg>
+                    <span class="action-text">Melhores rotas</span>
+                </button>
+                <button class="action-button">
+                    <svg class="action-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span class="action-text">Configurações</span>
+                </button>
+            </div>
+
+            
+            <div class="map-container">
+                <div class="map-gradient"></div>
+                <div class="map-content">
+                    <svg class="map-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                        <path d="M12 2v8"></path>
+                    </svg>
+                    <p class="map-text">Mapa de pontos de ônibus</p>
+                </div>
+                
+                <div class="marker" style="top: 32px; left: 48px;"></div>
+                <div class="marker" style="top: 80px; right: 64px;"></div>
+                <div class="marker" style="bottom: 64px; left: 96px;"></div>
+                <div class="marker" style="bottom: 48px; right: 80px;"></div>
+            </div>
+
+            
+            <div class="section">
+                <h3 class="section-title">
+                    <svg class="title-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    Pontos de ônibus próximos
+                </h3>
+                <div id="busStopsContainer" class="bus-stops-container"></div>
+            </div>
+
+            
+            <div class="section">
+                <h3 class="section-title">
+                    <svg class="title-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                    </svg>
+                    Melhores rotas de ônibus
+                </h3>
+                <div id="bestRoutesContainer" class="best-routes-container"></div>
+            </div>
+
+            
+            <div class="section">
+                <h3 class="section-title">
+                    <svg class="title-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="2" x2="12" y2="22"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    Preço de passagem
+                </h3>
+                <div class="price-card">
+                    <div class="price-item">
+                        <span class="price-label">Inteira</span>
+                        <span class="price-value">R$ 5,00</span>
+                    </div>
+                    <div class="price-item">
+                        <span class="price-label">Meia-entrada</span>
+                        <span class="price-value">R$ 2,50</span>
+                    </div>
+                    <div class="price-item">
+                        <span class="price-label">Idoso (gratuito)</span>
+                        <span class="price-value price-free">R$ 0,00</span>
+                    </div>
+                    <div class="price-note">
+                        <p class="note-text">
+                            * Preços válidos para São Paulo. Consulte integrações disponíveis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            
+            <button class="plan-route-button">
+                <svg class="button-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                </svg>
+                Planejar nova rota
+            </button>
+        </div>
+    </div>
+
+    <script src="../../assets/js/onibus.js"></script>
+</body>
+</html>

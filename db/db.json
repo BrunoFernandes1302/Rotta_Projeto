@@ -1,0 +1,240 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "login": "admin",
+      "senha": "123",
+      "nome": "Administrador do Sistema",
+      "email": "admin@abc.com"
+    },
+    {
+      "id": 2,
+      "login": "user",
+      "senha": "123",
+      "nome": "Usuario Comum",
+      "email": "user@abc.com"
+    },
+    {
+      "login": "BrunoFernandes",
+      "senha": "123456",
+      "nome": "Bruno Henrique",
+      "email": "brunoteste@gmail.com",
+      "id": 3
+    },
+    {
+      "login": "Ivan Professor",
+      "senha": "123456",
+      "nome": "Ivanzinho",
+      "email": "ivan@professor.com",
+      "id": 4
+    }
+  ],
+  "noticias": [
+    {
+      "id": 1,
+      "titulo": "Marginal Pinheiros com lentidão no sentido Castello Branco",
+      "descricao": "Trânsito intenso próximo à Ponte Cidade Jardim. Tempo estimado de atraso: 15 minutos.",
+      "fonte": "Waze",
+      "local": "Marginal Pinheiros",
+      "tempo": "há 5 min",
+      "tipo": "lentidao",
+      "severidade": "alta"
+    },
+    {
+      "id": 2,
+      "titulo": "Acidente na Av. Paulista altura do MASP",
+      "descricao": "Colisão entre dois veículos bloqueou a faixa da direita. Bombeiros no local.",
+      "fonte": "CET",
+      "local": "Av. Paulista, 1578",
+      "tempo": "há 12 min",
+      "tipo": "acidente",
+      "severidade": "alta"
+    },
+    {
+      "id": 3,
+      "titulo": "Obra na pista na Av. 23 de Maio",
+      "descricao": "Manutenção emergencial interditou 2 faixas. Previsão de liberação: 14h.",
+      "fonte": "Prefeitura SP",
+      "local": "Av. 23 de Maio",
+      "tempo": "há 15 min",
+      "tipo": "obra",
+      "severidade": "media"
+    },
+    {
+      "id": 4,
+      "titulo": "Rua Augusta com interdição parcial para evento",
+      "descricao": "Show no Parque Augusta causa restrição de trânsito até as 22h. Use vias alternativas.",
+      "fonte": "SPTrans",
+      "local": "Rua Augusta",
+      "tempo": "há 30 min",
+      "tipo": "evento",
+      "severidade": "baixa"
+    },
+    {
+      "id": 5,
+      "titulo": "Linha 4-Amarela do Metrô com intervalo maior",
+      "descricao": "Falha técnica na estação Luz causa atraso de 8 minutos entre trens.",
+      "fonte": "Metrô SP",
+      "local": "Estação Luz",
+      "tempo": "há 1 h",
+      "tipo": "transporte",
+      "severidade": "media"
+    },
+    {
+      "id": 6,
+      "titulo": "Ciclovia da Av. Faria Lima parcialmente bloqueada",
+      "descricao": "Obra de expansão bloqueia trecho entre Av. Hélio Pellegrino e Rua Butantã.",
+      "fonte": "CET",
+      "local": "Av. Faria Lima",
+      "tempo": "há 2 h",
+      "tipo": "ciclovia",
+      "severidade": "baixa"
+    },
+    {
+      "id": 7,
+      "titulo": "Alagamento na Rua da Consolação após chuva",
+      "descricao": "Chuva intensa causou alagamento de 30cm na altura do número 800. Trânsito desviado.",
+      "fonte": "CGE",
+      "local": "Rua da Consolação, 800",
+      "tempo": "há 45 min",
+      "tipo": "alagamento",
+      "severidade": "alta"
+    },
+    {
+      "id": 8,
+      "titulo": "Ônibus da linha 6290 com desvio de rota",
+      "descricao": "Linha 6290 desvia da Av. Rebouças devido a obra emergencial. Previsão de retorno: amanhã.",
+      "fonte": "SPTrans",
+      "local": "Av. Rebouças",
+      "tempo": "há 3 h",
+      "tipo": "transporte",
+      "severidade": "baixa"
+    }
+  ],
+  "postos": [
+    {
+      "id": 1,
+      "nome": "Posto Shell - Av. Paulista",
+      "endereco": "Av. Paulista, 1578",
+      "horario": "24 horas",
+      "distancia": 0.3,
+      "precos": {
+        "gasolina": 5.89,
+        "etanol": 4.29,
+        "diesel": 6.15
+      }
+    },
+    {
+      "id": 2,
+      "nome": "Ipiranga Express",
+      "endereco": "R. da Consolação, 2456",
+      "horario": "24 horas",
+      "distancia": 0.8,
+      "precos": {
+        "gasolina": 5.79,
+        "etanol": 4.19,
+        "diesel": 6.09
+      }
+    },
+    {
+      "id": 3,
+      "nome": "BR Mania - Av. Rebouças",
+      "endereco": "Av. Rebouças, 3970",
+      "horario": "Seg-Sáb: 06h-22h",
+      "distancia": 1.4,
+      "precos": {
+        "gasolina": 5.95,
+        "etanol": 4.39,
+        "diesel": 6.25
+      }
+    },
+    {
+      "id": 4,
+      "nome": "Petrobras - R. Augusta",
+      "endereco": "R. Augusta, 1100",
+      "horario": "24 horas",
+      "distancia": 2.1,
+      "precos": {
+        "gasolina": 5.85,
+        "etanol": 4.22,
+        "diesel": 6.18
+      }
+    },
+    {
+      "id": 5,
+      "nome": "Auto Posto Consolação",
+      "endereco": "R. da Consolação, 3800",
+      "horario": "Seg-Dom: 05h-23h",
+      "distancia": 3.5,
+      "precos": {
+        "gasolina": 5.92,
+        "etanol": 4.35,
+        "diesel": 6.2
+      }
+    }
+  ],
+  "incidentes": [
+    {
+      "id": 1,
+      "tipo": "obra",
+      "titulo": "Obra na pista",
+      "local": "Av. 23 de Maio",
+      "tempo": "há 15 min",
+      "descricao": "Manutenção emergencial interditou 2 faixas. Previsão de liberação: 14h.",
+      "severidade": "media",
+      "lat": -23.5673,
+      "lng": -46.6396
+    },
+    {
+      "id": 2,
+      "tipo": "acidente",
+      "titulo": "Acidente com vítimas",
+      "local": "Av. Paulista, altura do MASP",
+      "tempo": "há 12 min",
+      "descricao": "Colisão entre dois veículos bloqueou a faixa da direita. Bombeiros no local.",
+      "severidade": "alta",
+      "lat": -23.5614,
+      "lng": -46.6558
+    },
+    {
+      "id": 3,
+      "tipo": "lentidao",
+      "titulo": "Lentidão intensa",
+      "local": "Marginal Pinheiros, sentido Castello",
+      "tempo": "há 5 min",
+      "descricao": "Trânsito intenso próximo à Ponte Cidade Jardim. Tempo estimado de atraso: 15 minutos.",
+      "severidade": "alta",
+      "lat": -23.5774,
+      "lng": -46.7028
+    },
+    {
+      "id": 4,
+      "tipo": "alagamento",
+      "titulo": "Alagamento na via",
+      "local": "Rua da Consolação, nº 800",
+      "tempo": "há 45 min",
+      "descricao": "Chuva intensa causou alagamento de 30cm. Trânsito completamente desviado.",
+      "severidade": "alta",
+      "lat": -23.553,
+      "lng": -46.659
+    },
+    {
+      "tipo": "obra",
+      "titulo": "Obra reportado",
+      "local": "Rua Sapucai",
+      "tempo": "agora mesmo",
+      "descricao": "Teste",
+      "severidade": "media",
+      "id": 5
+    },
+    {
+      "tipo": "outro",
+      "titulo": "outro reportado",
+      "local": "Teste 500",
+      "tempo": "agora mesmo",
+      "descricao": "Teste teste",
+      "severidade": "media",
+      "id": 6
+    }
+  ]
+}

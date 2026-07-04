@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROTTA</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="./assets/css/estilo.css" />
+  <link rel="stylesheet" href="./assets/css/onibus.css" />
+  <style>
+    /* ── Dropdowns (notificações e configurações) ── */
+    .cabecalho-acoes { position: relative; }
+
+    .dropdown-painel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 300px;
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+      z-index: 200;
+      overflow: hidden;
+      animation: fadeDown 0.15s ease;
+    }
+
+    .dropdown-painel.aberto { display: block; }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .dropdown-cabecalho {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .dropdown-titulo {
+      font-size: 13px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .dropdown-btn-acao {
+      font-size: 11px;
+      font-weight: 500;
+      color: #3B82F6;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dropdown-btn-acao:hover { text-decoration: underline; }
+
+    .dropdown-lista { max-height: 320px; overflow-y: auto; }
+
+    .dropdown-vazio {
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: #9CA3AF;
+    }
+
+    .notif-item {
+      display: flex;
+      gap: 10px;
+      padding: 11px 16px;
+      border-bottom: 1px solid #F9FAFB;
+      transition: background 0.15s;
+      cursor: default;
+    }
+
+    .notif-item:last-child { border-bottom: none; }
+    .notif-item:hover { background: #F9FAFB; }
+
+    .notif-item.nao-lida { background: #EFF6FF; }
+    .notif-item.nao-lida:hover { background: #DBEAFE; }
+
+    .notif-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .notif-corpo { flex: 1; min-width: 0; }
+
+    .notif-titulo {
+      font-size: 12px;
+      font-weight: 600;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .notif-meta {
+      font-size: 11px;
+      color: #6B7280;
+      margin-top: 2px;
+    }
+
+    /* ── Painel configurações ── */
+    .dropdown-usuario {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: #F9FAFB;
+    }
+
+    .dropdown-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #3B82F6;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dropdown-usuario-nome {
+      font-size: 13px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .dropdown-usuario-email {
+      font-size: 11px;
+      color: #6B7280;
+      margin-top: 1px;
+    }
+
+    .dropdown-divider {
+      height: 1px;
+      background: #F3F4F6;
+      margin: 4px 0;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 16px;
+      background: none;
+      border: none;
+      font-size: 13px;
+      font-family: inherit;
+      color: #374151;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s;
+    }
+
+    .dropdown-item:hover { background: #F9FAFB; }
+
+    .dropdown-item svg { color: #6B7280; flex-shrink: 0; }
+
+    .dropdown-item-badge {
+      margin-left: auto;
+      background: #DCFCE7;
+      color: #15803D;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+
+    .dropdown-item-sair { color: #EF4444; }
+    .dropdown-item-sair svg { color: #EF4444; }
+    .dropdown-item-sair:hover { background: #FEF2F2; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Cabeçalho ── -->
+  <header class="cabecalho">
+    <div class="cabecalho-logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+      </svg>
+      <span class="nome">ROTTA</span>
+    </div>
+
+    <div class="cabecalho-busca">
+      <div class="campo-busca">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="campoBusca" placeholder="Buscar endereço, rua ou região..." />
+        <button class="btn-filtro" id="btnFiltro">
+          Tudo
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="cabecalho-acoes">
+      <button class="btn-icone" title="Notificações" id="btnNotificacoes">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-ponto"></span>
+      </button>
+      <button class="btn-icone" title="Configurações" id="btnConfiguracoes">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+
+      <!-- ── Painel Notificações ── -->
+      <div class="dropdown-painel" id="painelNotificacoes">
+        <div class="dropdown-cabecalho">
+          <span class="dropdown-titulo">Notificações</span>
+          <button class="dropdown-btn-acao" id="btnMarcarLido">Marcar como lidas</button>
+        </div>
+        <div class="dropdown-lista" id="listaNotificacoes">
+          <div class="dropdown-vazio">Carregando...</div>
+        </div>
+      </div>
+
+      <!-- ── Painel Configurações ── -->
+      <div class="dropdown-painel" id="painelConfiguracoes">
+        <div class="dropdown-usuario" id="dropUsuarioInfo">
+          <div class="dropdown-avatar" id="dropAvatar">?</div>
+          <div class="dropdown-usuario-info">
+            <div class="dropdown-usuario-nome" id="dropNome">Usuário</div>
+            <div class="dropdown-usuario-email" id="dropEmail">—</div>
+          </div>
+        </div>
+        <div class="dropdown-divider"></div>
+        <button class="dropdown-item" id="btnVerPerfil">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Meu Perfil
+        </button>
+        <button class="dropdown-item" id="btnToggleNotif">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Notificações
+          <span class="dropdown-item-badge" id="badgeNotif">Ativas</span>
+        </button>
+        <div class="dropdown-divider"></div>
+        <button class="dropdown-item dropdown-item-sair" id="btnSair">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sair da conta
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Layout de duas colunas ── -->
+  <div class="layout">
+
+    <!-- Área do mapa -->
+    <div class="area-mapa">
+      <div id="mapa"></div>
+
+      <!-- Estatísticas flutuantes -->
+      <div class="stats-flutuantes" id="statsContainer"></div>
+
+      <!-- Painel de detalhe do incidente -->
+      <div class="painel-incidente" id="painelIncidente">
+        <div class="painel-cabecalho">
+          <span class="painel-tag" id="painelTag"></span>
+          <h2 class="painel-titulo" id="painelTitulo"></h2>
+          <div class="painel-meta">
+            <div class="painel-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span id="painelLocal"></span>
+            </div>
+            <div class="painel-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span id="painelTempo"></span>
+            </div>
+          </div>
+          <button class="btn-fechar-painel" id="btnFecharPainel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="painel-corpo">
+          <div class="painel-secao">
+            <h4>Descrição</h4>
+            <p id="painelDescricao"></p>
+          </div>
+          <div class="painel-secao">
+            <h4>Localização no Mapa</h4>
+            <div class="mini-mapa">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="painel-rodape">
+          <button class="btn-primario">Ver no Mapa</button>
+          <button class="btn-secundario">Compartilhar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Barra lateral ── -->
+    <aside class="barra-lateral">
+      <div class="nav-rapida">
+        <button class="btn-nav" data-secao="onibus">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="14" rx="2"/><path d="M6 20h2M16 20h2M2 10h20M7 4v6M17 4v6"/>
+            <circle cx="6.5" cy="17" r="1"/><circle cx="17.5" cy="17" r="1"/>
+          </svg>
+          Central de Ônibus
+        </button>
+        <button class="btn-nav" data-secao="postos">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 22V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v14"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1 1 0 0 0 2 0v-8l-2-2"/>
+            <rect x="3" y="11" width="12" height="4"/>
+          </svg>
+          Postos
+        </button>
+        <button class="btn-nav" data-secao="rota">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+          </svg>
+          Rota Rápida
+        </button>
+        <button class="btn-nav ativo" data-secao="noticias">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          Notícias
+        </button>
+      </div>
+
+      <button class="btn-reportar" id="btnReportar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Reportar Informação
+      </button>
+
+      <!-- Conteúdo dinâmico da aba ativa -->
+      <div class="conteudo-lateral" id="conteudoLateral">
+        <!-- Preenchido pelo app.js -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- ── Modal de Reportar ── -->
+  <div class="overlay-modal" id="overlayReportar">
+    <div class="modal">
+      <div class="modal-cabecalho">
+        <h3>Reportar Informação</h3>
+        <button class="btn-icone" id="btnFecharModal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-corpo">
+        <div class="campo-form">
+          <label for="tipoIncidente">Tipo de ocorrência</label>
+          <select id="tipoIncidente">
+            <option value="">Selecione...</option>
+            <option value="acidente">Acidente</option>
+            <option value="obra">Obra na pista</option>
+            <option value="lentidao">Lentidão</option>
+            <option value="alagamento">Alagamento</option>
+            <option value="evento">Evento</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+        <div class="campo-form">
+          <label for="localIncidente">Localização</label>
+          <input type="text" id="localIncidente" placeholder="Ex: Av. Paulista, 1000" />
+        </div>
+        <div class="campo-form">
+          <label for="descIncidente">Descrição</label>
+          <textarea id="descIncidente" placeholder="Descreva o que está acontecendo..."></textarea>
+        </div>
+      </div>
+      <div class="modal-rodape">
+        <button class="btn-secundario" id="btnCancelarModal">Cancelar</button>
+        <button class="btn-primario" id="btnEnviarReporte">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/login.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./assets/js/onibus.js"></script>
+  <script src="./assets/js/app.js"></script>
+  <script>
+    // ── Notificações e Configurações ──
+    const btnNotif   = document.getElementById('btnNotificacoes');
+    const btnConfig  = document.getElementById('btnConfiguracoes');
+    const pNotif     = document.getElementById('painelNotificacoes');
+    const pConfig    = document.getElementById('painelConfiguracoes');
+
+    function fecharDropdowns() {
+      pNotif.classList.remove('aberto');
+      pConfig.classList.remove('aberto');
+    }
+
+    btnNotif.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const aberto = pNotif.classList.contains('aberto');
+      fecharDropdowns();
+      if (!aberto) {
+        pNotif.classList.add('aberto');
+        carregarNotificacoes();
+      }
+    });
+
+    btnConfig.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const aberto = pConfig.classList.contains('aberto');
+      fecharDropdowns();
+      if (!aberto) {
+        pConfig.classList.add('aberto');
+        preencherUsuario();
+      }
+    });
+
+    document.addEventListener('click', fecharDropdowns);
+    pNotif.addEventListener('click',  function (e) { e.stopPropagation(); });
+    pConfig.addEventListener('click', function (e) { e.stopPropagation(); });
+
+    // ── Notificações: carrega incidentes recentes ──
+    let notifLidas = JSON.parse(localStorage.getItem('notifLidas') || '[]');
+
+    async function carregarNotificacoes() {
+      const lista = document.getElementById('listaNotificacoes');
+      lista.innerHTML = '<div class="dropdown-vazio">Carregando...</div>';
+
+      let incidentes = [];
+      try {
+        const res = await fetch('http://localhost:3000/incidentes');
+        incidentes = await res.json();
+      } catch { }
+
+      if (!incidentes.length) {
+        lista.innerHTML = '<div class="dropdown-vazio">Nenhuma notificação no momento.</div>';
+        return;
+      }
+
+      const coresTipo = {
+        acidente: '#EF4444', lentidao: '#EAB308', obra: '#F97316',
+        evento: '#22C55E', transporte: '#6366F1', alagamento: '#6366F1', ciclovia: '#3B82F6',
+      };
+
+      const recentes = incidentes.slice(-8).reverse();
+      lista.innerHTML = recentes.map(inc => {
+        const cor  = coresTipo[inc.tipo] || '#3B82F6';
+        const lida = notifLidas.includes(String(inc.id));
+        return `
+          <div class="notif-item ${lida ? '' : 'nao-lida'}">
+            <div class="notif-dot" style="background:${cor}"></div>
+            <div class="notif-corpo">
+              <div class="notif-titulo">${inc.titulo}</div>
+              <div class="notif-meta">${inc.local || ''} · ${inc.tempo || ''}</div>
+            </div>
+          </div>`;
+      }).join('');
+
+      atualizarPonto();
+    }
+
+    document.getElementById('btnMarcarLido').addEventListener('click', function () {
+      fetch('http://localhost:3000/incidentes')
+        .then(r => r.json())
+        .then(inc => {
+          notifLidas = inc.map(i => String(i.id));
+          localStorage.setItem('notifLidas', JSON.stringify(notifLidas));
+          document.querySelectorAll('.notif-item').forEach(el => el.classList.remove('nao-lida'));
+          atualizarPonto();
+        }).catch(() => {});
+    });
+
+    async function verificarPonto() {
+      try {
+        const res = await fetch('http://localhost:3000/incidentes');
+        const inc = await res.json();
+        const temNova = inc.some(i => !notifLidas.includes(String(i.id)));
+        document.querySelector('.notif-ponto').style.display = temNova ? '' : 'none';
+      } catch {}
+    }
+
+    function atualizarPonto() {
+      const temNaoLida = document.querySelector('.notif-item.nao-lida');
+      document.querySelector('.notif-ponto').style.display = temNaoLida ? '' : 'none';
+    }
+
+    // ── Configurações: preenche info do usuário ──
+    function preencherUsuario() {
+      const json = sessionStorage.getItem('usuarioCorrente');
+      if (!json) return;
+      const u = JSON.parse(json);
+      document.getElementById('dropNome').textContent  = u.nome  || u.login || 'Usuário';
+      document.getElementById('dropEmail').textContent = u.email || '—';
+      const iniciais = (u.nome || u.login || 'U').split(' ').map(p => p[0]).slice(0,2).join('').toUpperCase();
+      document.getElementById('dropAvatar').textContent = iniciais;
+    }
+
+    document.getElementById('btnSair').addEventListener('click', function () {
+      logoutUser();
+    });
+
+    document.getElementById('btnVerPerfil').addEventListener('click', function () {
+      fecharDropdowns();
+      alert('Funcionalidade de perfil em breve!');
+    });
+
+    document.getElementById('btnToggleNotif').addEventListener('click', function () {
+      const badge = document.getElementById('badgeNotif');
+      const ativa = badge.textContent === 'Ativas';
+      badge.textContent = ativa ? 'Desativadas' : 'Ativas';
+      badge.style.background = ativa ? '#FEE2E2' : '#DCFCE7';
+      badge.style.color      = ativa ? '#DC2626'  : '#15803D';
+    });
+
+    // Verifica ponto do sino ao carregar e a cada 30 segundos
+    verificarPonto();
+    setInterval(verificarPonto, 30000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Postos de Gasolina — ROTTA</title>
+  <link rel="stylesheet" href="./assets/css/estilo.css" />
+</head>
+<body>
+
+  <!-- ── Cabeçalho ── -->
+  <header class="cabecalho">
+    <div class="cabecalho-logo">
+      <a href="index.html" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:inherit;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+        </svg>
+        <span class="nome">ROTTA</span>
+      </a>
+    </div>
+
+    <div class="cabecalho-busca">
+      <div class="campo-busca">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" placeholder="Buscar endereço..." />
+      </div>
+    </div>
+
+    <div class="cabecalho-acoes">
+      <button class="btn-icone" title="Notificações">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-ponto"></span>
+      </button>
+      <button class="btn-icone" title="Configurações">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Conteúdo (mesma estrutura do rota-rapida.html) ── -->
+  <div class="pagina-rota-rapida">
+
+    <!-- Menu / Abas -->
+    <div class="rota-menu-abas">
+      <button class="rota-aba ativo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 22V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v14"/>
+          <path d="M14 9h2a2 2 0 0 1 2 2v5a1 1 0 0 0 2 0v-8l-2-2"/>
+          <rect x="3" y="11" width="12" height="4"/>
+        </svg>
+        Postos de Gasolina
+      </button>
+      <a href="index.html" class="rota-aba">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Voltar
+      </a>
+    </div>
+
+    <!-- Container scrollável (igual ao rota-rapida) -->
+    <div class="rota-container postos-container-full">
+
+      <!-- Título da seção -->
+      <div class="rota-secao-titulo">
+        <h1>Postos de Gasolina</h1>
+        <p class="rota-descricao">Compare preços e horários de funcionamento dos postos próximos.</p>
+      </div>
+
+      <!-- Card de Busca (mesmo padrão do rota-planejador) -->
+      <div class="rota-planejador">
+        <div class="rota-planejador-topo">
+          <h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 22V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v14"/>
+              <path d="M14 9h2a2 2 0 0 1 2 2v5a1 1 0 0 0 2 0v-8l-2-2"/>
+              <rect x="3" y="11" width="12" height="4"/>
+            </svg>
+            Buscar Postos
+          </h2>
+        </div>
+
+        <form id="formBuscarPostos" class="rota-formulario">
+
+          <!-- Endereço -->
+          <div class="rota-campo-grupo">
+            <label for="inputEndereco" class="rota-label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:4px;">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              Seu Endereço
+            </label>
+            <input
+              type="text"
+              id="inputEndereco"
+              class="rota-input"
+              placeholder="Ex: Av. Paulista, 1578"
+            />
+          </div>
+
+          <!-- Raio de busca -->
+          <div class="rota-campo-grupo">
+            <label class="rota-label">
+              Raio de Busca: <span id="valorRaio" class="postos-raio-destaque">5 km</span>
+            </label>
+            <input type="range" id="sliderRaio" min="1" max="10" value="5" class="postos-slider" />
+            <div class="postos-raio-limites">
+              <span>1 km</span>
+              <span>10 km</span>
+            </div>
+          </div>
+
+          <!-- Botão buscar -->
+          <button type="submit" class="rota-btn-calcular postos-btn-buscar-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:6px;">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            Buscar Postos
+          </button>
+
+        </form>
+      </div>
+
+      <!-- Legenda de Preços -->
+      <div class="postos-legenda-card">
+        <strong class="postos-legenda-titulo">Legenda de Preços:</strong>
+        <div class="postos-legenda-itens">
+          <span class="postos-legenda-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
+            </svg>
+            Abaixo da média
+          </span>
+          <span class="postos-legenda-item">
+            <span class="postos-dash">—</span>
+            Na média
+          </span>
+          <span class="postos-legenda-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
+            </svg>
+            Acima da média
+          </span>
+        </div>
+      </div>
+
+      <!-- Resultados -->
+      <div id="resultadosPostos"></div>
+
+    </div>
+  </div>
+
+  <script src="./assets/js/postos.js"></script>
+</body>
+</html>

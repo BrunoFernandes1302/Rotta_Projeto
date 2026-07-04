@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — ROTTA</title>
+  <link rel="stylesheet" href="./assets/css/estilo.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      display: flex;
+      background: #0f172a;
+    }
+
+    /* ── Painel esquerdo — mapa ── */
+    .painel-mapa {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0f172a;
+    }
+
+    .painel-mapa::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.10) 1px, transparent 1px);
+      background-size: 52px 52px;
+      pointer-events: none;
+    }
+
+    .mapa-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .painel-mapa-conteudo {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 32px;
+    }
+
+    .painel-mapa-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .painel-mapa-logo-icone {
+      width: 56px;
+      height: 56px;
+      background: #3B82F6;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(59,130,246,0.5);
+      flex-shrink: 0;
+    }
+
+    .painel-mapa-logo-icone svg { color: #fff; }
+
+    .painel-mapa-logo span {
+      font-size: 38px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+
+    .painel-mapa-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      color: #E2E8F0;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 16px;
+    }
+
+    .painel-mapa-titulo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      max-width: 340px;
+    }
+
+    .painel-mapa-sub {
+      font-size: 15px;
+      color: #CBD5E1;
+      line-height: 1.6;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .painel-mapa-stats {
+      display: flex;
+      gap: 0;
+      justify-content: center;
+      margin-top: 36px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 16px 28px;
+      flex: 1;
+    }
+
+    .stat-item + .stat-item {
+      border-left: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .stat-num {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #94A3B8;
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Painel direito — formulário ── */
+    .painel-form {
+      width: 460px;
+      flex-shrink: 0;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 44px;
+      overflow-y: auto;
+    }
+
+    .form-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .form-logo svg { color: #3B82F6; }
+
+    .form-logo span {
+      font-size: 20px;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: -0.3px;
+    }
+
+    .form-titulo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .form-sub {
+      font-size: 13px;
+      color: #6B7280;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .form-wrap { width: 100%; }
+
+    .campo-form { margin-bottom: 18px; }
+
+    .campo-form label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .campo-form input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #E5E7EB;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: #111827;
+      background: #fff;
+      transition: box-shadow 0.2s, border-color 0.2s;
+      outline: none;
+    }
+
+    .campo-form input:focus {
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+      border-color: #3B82F6;
+    }
+
+    .campo-form input::placeholder { color: #9CA3AF; }
+
+    .btn-entrar {
+      width: 100%;
+      padding: 12px;
+      background: #3B82F6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      margin-top: 6px;
+    }
+
+    .btn-entrar:hover { background: #2563EB; }
+    .btn-entrar:active { transform: scale(0.99); }
+
+    .divisor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .divisor hr {
+      flex: 1;
+      border: none;
+      border-top: 1px solid #E5E7EB;
+    }
+
+    .divisor span { font-size: 12px; color: #9CA3AF; }
+
+    .link-auth {
+      text-align: center;
+      font-size: 13px;
+      color: #6B7280;
+    }
+
+    .link-auth a {
+      color: #3B82F6;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .link-auth a:hover { text-decoration: underline; }
+
+    .alerta-erro {
+      background: #FEF2F2;
+      color: #EF4444;
+      border: 1px solid #FECACA;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .alerta-erro.visivel { display: block; }
+
+    /* ── Responsivo ── */
+    @media (max-width: 860px) {
+      .painel-mapa { display: none; }
+      body { background: #EFF6FF; }
+      .painel-form { width: 100%; padding: 48px 28px; }
+    }
+
+    @media (max-width: 480px) {
+      .painel-form { padding: 32px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Painel Mapa ── -->
+  <div class="painel-mapa">
+
+    <!-- SVG de ruas e veículos animados -->
+    <svg class="mapa-svg" viewBox="0 0 700 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Avenidas principais (horizontais) -->
+      <line x1="0" y1="180" x2="700" y2="180" stroke="rgba(59,130,246,0.25)" stroke-width="10"/>
+      <line x1="0" y1="380" x2="700" y2="380" stroke="rgba(59,130,246,0.20)" stroke-width="8"/>
+      <line x1="0" y1="560" x2="700" y2="560" stroke="rgba(59,130,246,0.25)" stroke-width="10"/>
+      <line x1="0" y1="740" x2="700" y2="740" stroke="rgba(59,130,246,0.15)" stroke-width="6"/>
+
+      <!-- Avenidas principais (verticais) -->
+      <line x1="140" y1="0" x2="140" y2="900" stroke="rgba(59,130,246,0.20)" stroke-width="8"/>
+      <line x1="320" y1="0" x2="320" y2="900" stroke="rgba(59,130,246,0.15)" stroke-width="6"/>
+      <line x1="500" y1="0" x2="500" y2="900" stroke="rgba(59,130,246,0.20)" stroke-width="8"/>
+      <line x1="640" y1="0" x2="640" y2="900" stroke="rgba(59,130,246,0.12)" stroke-width="4"/>
+
+      <!-- Ruas secundárias -->
+      <line x1="0" y1="90"  x2="700" y2="90"  stroke="rgba(99,102,241,0.12)" stroke-width="3"/>
+      <line x1="0" y1="280" x2="700" y2="280" stroke="rgba(99,102,241,0.12)" stroke-width="3"/>
+      <line x1="0" y1="460" x2="700" y2="460" stroke="rgba(99,102,241,0.12)" stroke-width="3"/>
+      <line x1="0" y1="650" x2="700" y2="650" stroke="rgba(99,102,241,0.12)" stroke-width="3"/>
+      <line x1="0" y1="820" x2="700" y2="820" stroke="rgba(99,102,241,0.12)" stroke-width="3"/>
+      <line x1="220" y1="0" x2="220" y2="900" stroke="rgba(99,102,241,0.12)" stroke-width="3"/>
+      <line x1="420" y1="0" x2="420" y2="900" stroke="rgba(99,102,241,0.12)" stroke-width="3"/>
+      <line x1="600" y1="0" x2="600" y2="900" stroke="rgba(99,102,241,0.12)" stroke-width="3"/>
+
+      <!-- Rota diagonal — metrô -->
+      <line x1="0" y1="600" x2="700" y2="100" stroke="rgba(99,102,241,0.30)" stroke-width="5" stroke-dasharray="12 6"/>
+
+      <!-- Interseções iluminadas -->
+      <circle cx="140" cy="180" r="6" fill="rgba(59,130,246,0.5)"/>
+      <circle cx="320" cy="180" r="5" fill="rgba(59,130,246,0.4)"/>
+      <circle cx="500" cy="180" r="6" fill="rgba(59,130,246,0.5)"/>
+      <circle cx="140" cy="380" r="5" fill="rgba(99,102,241,0.5)"/>
+      <circle cx="320" cy="380" r="7" fill="rgba(59,130,246,0.6)"/>
+      <circle cx="500" cy="380" r="5" fill="rgba(99,102,241,0.5)"/>
+      <circle cx="140" cy="560" r="6" fill="rgba(59,130,246,0.5)"/>
+      <circle cx="320" cy="560" r="5" fill="rgba(99,102,241,0.4)"/>
+      <circle cx="500" cy="560" r="6" fill="rgba(59,130,246,0.5)"/>
+      <circle cx="640" cy="380" r="4" fill="rgba(99,102,241,0.4)"/>
+      <circle cx="640" cy="560" r="4" fill="rgba(59,130,246,0.4)"/>
+
+      <!-- ── Veículos animados ── -->
+
+      <!-- Horizontal direita → na avenida y=180 -->
+      <circle r="5" fill="#3B82F6" filter="url(#glow-azul)">
+        <animateMotion dur="6s" repeatCount="indefinite" begin="0s">
+          <mpath href="#rota-h180"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Horizontal esquerda ← na avenida y=380 -->
+      <circle r="4" fill="#6366F1" filter="url(#glow-indigo)">
+        <animateMotion dur="7s" repeatCount="indefinite" begin="1s">
+          <mpath href="#rota-h380-inv"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Horizontal direita → na avenida y=560 -->
+      <circle r="5" fill="#3B82F6" filter="url(#glow-azul)">
+        <animateMotion dur="5s" repeatCount="indefinite" begin="2s">
+          <mpath href="#rota-h560"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Segundo veículo y=180 com delay -->
+      <circle r="4" fill="#93C5FD" filter="url(#glow-azul)">
+        <animateMotion dur="6s" repeatCount="indefinite" begin="3s">
+          <mpath href="#rota-h180"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Vertical descendo x=140 -->
+      <circle r="5" fill="#6366F1" filter="url(#glow-indigo)">
+        <animateMotion dur="8s" repeatCount="indefinite" begin="0.5s">
+          <mpath href="#rota-v140"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Vertical subindo x=500 -->
+      <circle r="4" fill="#3B82F6" filter="url(#glow-azul)">
+        <animateMotion dur="9s" repeatCount="indefinite" begin="1.5s">
+          <mpath href="#rota-v500-inv"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Diagonal metrô -->
+      <circle r="5" fill="#8B5CF6" filter="url(#glow-roxo)">
+        <animateMotion dur="10s" repeatCount="indefinite" begin="0s">
+          <mpath href="#rota-diag"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Horizontal y=740 -->
+      <circle r="4" fill="#3B82F6" filter="url(#glow-azul)">
+        <animateMotion dur="8s" repeatCount="indefinite" begin="4s">
+          <mpath href="#rota-h740"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Vertical x=320 -->
+      <circle r="4" fill="#93C5FD">
+        <animateMotion dur="7s" repeatCount="indefinite" begin="3.5s">
+          <mpath href="#rota-v320"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Definição dos caminhos -->
+      <defs>
+        <path id="rota-h180"     d="M -10,180 L 710,180"/>
+        <path id="rota-h380-inv" d="M 710,380 L -10,380"/>
+        <path id="rota-h560"     d="M -10,560 L 710,560"/>
+        <path id="rota-h740"     d="M -10,740 L 710,740"/>
+        <path id="rota-v140"     d="M 140,-10 L 140,910"/>
+        <path id="rota-v500-inv" d="M 500,910 L 500,-10"/>
+        <path id="rota-v320"     d="M 320,-10 L 320,910"/>
+        <path id="rota-diag"     d="M 0,600 L 700,100"/>
+
+        <!-- Filtros de brilho -->
+        <filter id="glow-azul" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="glow-indigo" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="glow-roxo" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Conteúdo sobre o mapa -->
+    <div class="painel-mapa-conteudo">
+      <div class="painel-mapa-logo">
+        <div class="painel-mapa-logo-icone">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+          </svg>
+        </div>
+        <span>ROTTA</span>
+      </div>
+      <div class="painel-mapa-tag">Mobilidade urbana inteligente</div>
+      <h2 class="painel-mapa-titulo">Navegue pela cidade com mais inteligência</h2>
+      <p class="painel-mapa-sub">Acompanhe trânsito em tempo real, encontre postos e planeje suas rotas com facilidade.</p>
+      <div class="painel-mapa-stats">
+        <div class="stat-item">
+          <div class="stat-num">Tempo</div>
+          <div class="stat-label">Real</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">Rotas</div>
+          <div class="stat-label">Inteligentes</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">Postos</div>
+          <div class="stat-label">Próximos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Painel Formulário ── -->
+  <div class="painel-form">
+    <div class="form-logo">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+      </svg>
+      <span>ROTTA</span>
+    </div>
+
+    <h1 class="form-titulo">Bem-vindo de volta</h1>
+    <p class="form-sub">Entre com sua conta para continuar</p>
+
+    <div class="form-wrap">
+      <div class="alerta-erro" id="alertaErro">
+        Usuário ou senha incorretos. Tente novamente.
+      </div>
+
+      <form id="formLogin" novalidate>
+        <div class="campo-form">
+          <label for="login">E-mail</label>
+          <input type="email" id="login" name="login" placeholder="seu@email.com" autocomplete="email" required />
+        </div>
+
+        <div class="campo-form">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" name="senha" placeholder="Sua senha" autocomplete="current-password" required />
+        </div>
+
+        <button type="submit" class="btn-entrar">Entrar</button>
+      </form>
+
+      <div class="divisor">
+        <hr /><span>ou</span><hr />
+      </div>
+
+      <p class="link-auth">
+        Não tem uma conta? <a href="./cadastro.html">Criar conta</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="./assets/js/login.js"></script>
+  <script>
+    document.getElementById('formLogin').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const login = document.getElementById('login').value.trim();
+      const senha = document.getElementById('senha').value;
+      const alerta = document.getElementById('alertaErro');
+      const ok = loginUser(login, senha);
+      if (ok) {
+        window.location.href = '/index.html';
+      } else {
+        alerta.classList.add('visivel');
+      }
+    });
+
+    ['login','senha'].forEach(function(id) {
+      document.getElementById(id).addEventListener('input', function () {
+        document.getElementById('alertaErro').classList.remove('visivel');
+      });
+    });
+  </script>
+</body>
+</html>
